@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batik Benhur — Product & Growth Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --bg2: #f4f2ed;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #e2ddd5;
+    --border2: #d4cfc6;
+    --accent: #c95f2a;
+    --accent-light: #fdf0e8;
+    --accent2: #2a7a6e;
+    --accent2-light: #e8f5f2;
+    --text: #1e1b17;
+    --text-body: #3d3830;
+    --text-muted: #7a7060;
+    --text-dim: #b5ad9f;
+    --danger: #c9433a;
+    --danger-light: #fdf0ef;
+    --success: #2a7a4e;
+    --success-light: #edf7f1;
+    --warn: #c97a2a;
+    --warn-light: #fdf4e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #e8903a);
+    z-index: 1000;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    padding: 16px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,250,248,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 64px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-rule {
+    position: absolute;
+    top: 80px; left: 0; right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .hero-watermark {
+    position: absolute;
+    top: 50%;
+    right: -60px;
+    transform: translateY(-50%);
+    font-family: 'Lora', serif;
+    font-size: 280px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(52px, 9vw, 120px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-meta-key {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .hero-meta-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-body);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    width: fit-content;
+  }
+
+  .hero-stat {
+    padding: 20px 40px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-stat-value {
+    font-family: 'Lora', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .hero-stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ─── SECTION LAYOUT ─── */
+  section {
+    padding: 96px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section.bg-tinted { background: var(--bg2); }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    min-width: 28px;
+  }
+
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 16px;
+    align-self: center;
+  }
+
+  /* ─── IMAGE BLOCK ─── */
+  .image-block {
+    margin: 48px 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .image-block-intro {
+    padding: 20px 24px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .image-block-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .image-block-intro-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .image-block-intro-text strong {
+    color: var(--text-body);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .image-block-img-wrap {
+    padding: 24px;
+    background: var(--surface);
+    display: flex;
+    justify-content: center;
+  }
+
+  .image-block-img-wrap img {
+    max-width: 340px;
+    width: 100%;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .image-block-caption {
+    padding: 16px 24px;
+    background: var(--accent-light);
+    border-top: 1px solid #f0d8c8;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .caption-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: white;
+    border: 1px solid rgba(201,95,42,0.3);
+    padding: 2px 8px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+
+  .caption-text {
+    font-size: 13px;
+    color: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* side-by-side image pair */
+  .image-pair {
+    margin: 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  /* ─── EXEC SUMMARY ─── */
+  .exec-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .exec-body {
+    font-size: 16px;
+    color: var(--text-body);
+    line-height: 1.85;
+  }
+
+  .exec-body p + p { margin-top: 18px; }
+
+  .exec-body strong { color: var(--text); font-weight: 600; }
+
+  .exec-body em { font-style: italic; color: var(--accent); font-family: 'Lora', serif; }
+
+  .meta-card {
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .meta-card-header {
+    padding: 12px 20px;
+    background: var(--text);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .meta-row {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .meta-row:last-child { border-bottom: none; }
+
+  .meta-key {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+
+  .meta-val {
+    font-size: 12px;
+    color: var(--text-body);
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border: 1px solid;
+    margin: 2px 1px;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-orange { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .tag-green  { border-color: var(--accent2); color: var(--accent2); background: var(--accent2-light); }
+  .tag-muted  { border-color: var(--border2); color: var(--text-muted); background: var(--surface2); }
+
+  /* ─── PROBLEM CARDS ─── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 48px;
+  }
+
+  .problem-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--danger);
+  }
+
+  .problem-card.warning::before { background: var(--warn); }
+  .problem-card.info::before { background: var(--accent2); }
+
+  .problem-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+
+  .problem-metric {
+    font-family: 'Lora', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--danger);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .problem-card.warning .problem-metric { color: var(--warn); }
+  .problem-card.info .problem-metric { color: var(--accent2); }
+
+  .problem-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── INSIGHT CALLOUT ─── */
+  .insight-callout {
+    margin: 40px 0;
+    padding: 28px 32px;
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    position: relative;
+  }
+
+  .insight-callout-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .insight-callout-text {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ─── RESEARCH ─── */
+  .research-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 40px;
+  }
+
+  .research-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+
+  .research-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .research-card-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── HYPOTHESIS ─── */
+  .hypothesis-grid {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+
+  .hypothesis-col {
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hypothesis-col-head {
+    padding: 12px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hypothesis-col-head.if-head {
+    background: var(--warn-light);
+    color: var(--warn);
+    border-color: #f0d8b0;
+  }
+
+  .hypothesis-col-head.then-head {
+    background: var(--accent2-light);
+    color: var(--accent2);
+    border-color: #c0e0d8;
+  }
+
+  .hypothesis-item {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-body);
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .hypothesis-item:last-child { border-bottom: none; }
+
+  .hypothesis-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .if-bullet { background: var(--warn); }
+  .then-bullet { background: var(--accent2); }
+
+  .hypothesis-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--text-dim);
+    padding: 20px 0;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-top: 1px;
+  }
+
+  /* ─── FRAMEWORK ─── */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 48px;
+  }
+
+  .framework-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .framework-head {
+    padding: 14px 20px;
+    background: var(--text);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .framework-step {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .framework-step:last-child { border-bottom: none; }
+
+  .fw-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 44px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 8px; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 44px;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -37px;
+    top: 7px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .tl-week {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .tl-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .tl-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 620px;
+  }
+
+  /* ─── FUNNEL ─── */
+  .funnel-grid {
+    display: grid;
+    grid-template-columns: 1fr 64px 1fr;
+    gap: 4px;
+    align-items: start;
+  }
+
+  .funnel-state-label {
+    padding: 10px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 16px;
+    border: 1px solid;
+  }
+
+  .funnel-state-label.before {
+    background: var(--danger-light);
+    border-color: rgba(201,67,58,0.3);
+    color: var(--danger);
+  }
+
+  .funnel-state-label.after {
+    background: var(--success-light);
+    border-color: rgba(42,122,78,0.3);
+    color: var(--success);
+  }
+
+  .funnel-row { margin-bottom: 10px; }
+
+  .funnel-row-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 5px;
+  }
+
+  .funnel-bar-track {
+    height: 34px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .funnel-bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .funnel-bar.before { background: rgba(201,67,58,0.15); color: var(--danger); }
+  .funnel-bar.after  { background: rgba(42,122,78,0.15);  color: var(--success); }
+
+  .funnel-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 56px;
+    color: var(--text-dim);
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  /* ─── RESULTS ─── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-bottom: 48px;
+  }
+
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .result-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(201,95,42,0.08);
+  }
+
+  .result-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .result-value {
+    font-family: 'Lora', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .result-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .result-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--success);
+    background: var(--success-light);
+    border: 1px solid rgba(42,122,78,0.25);
+    padding: 3px 8px;
+  }
+
+  /* ─── DESIGN EVOLUTION ─── */
+  .design-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin: 32px 0 48px;
+  }
+
+  .design-col {
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .design-col-head {
+    padding: 12px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .design-col-head.before-head {
+    background: var(--danger-light);
+    color: var(--danger);
+  }
+
+  .design-col-head.after-head {
+    background: var(--success-light);
+    color: var(--success);
+  }
+
+  .design-col-img {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    background: var(--bg2);
+  }
+
+  .design-col-img img {
+    max-width: 260px;
+    width: 100%;
+    border: 1px solid var(--border);
+  }
+
+  .design-col-body {
+    padding: 16px 20px;
+  }
+
+  .design-issue {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .design-issue-icon { flex-shrink: 0; margin-top: 1px; }
+
+  .principle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin: 32px 0;
+  }
+
+  .principle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .principle-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .principle-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .principle-body {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .design-impact-row {
+    display: flex;
+    gap: 4px;
+    margin: 24px 0;
+  }
+
+  .design-impact-cell {
+    flex: 1;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .design-impact-metric {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .design-impact-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ─── IMPACT ─── */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .impact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+
+  .impact-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .impact-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  .impact-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── LEARNINGS ─── */
+  .learning-row {
+    display: flex;
+    gap: 40px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .learning-row:first-child { border-top: 1px solid var(--border); }
+
+  .learning-num {
+    font-family: 'Lora', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--border2);
+    line-height: 1;
+    min-width: 64px;
+  }
+
+  .learning-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .learning-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 580px;
+  }
+
+  /* ─── SCALE ─── */
+  .scale-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .scale-section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .scale-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+
+  .scale-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid rgba(201,95,42,0.2);
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── CLOSING ─── */
+  .closing {
+    padding: 120px 0;
+    border-bottom: none;
+  }
+
+  .closing-inner {
+    max-width: 780px;
+  }
+
+  .closing-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .closing-kicker::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .closing-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(36px, 5.5vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+
+  .closing-title em { font-style: italic; color: var(--accent); }
+
+  .closing-body {
+    font-size: 16px;
+    color: var(--text-body);
+    line-height: 1.85;
+    margin-bottom: 40px;
+    max-width: 620px;
+  }
+
+  .closing-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 48px;
+  }
+
+  .closing-pillar {
+    padding: 20px 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .closing-pillar-icon { font-size: 20px; margin-bottom: 10px; }
+
+  .closing-pillar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .closing-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 28px 64px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+  }
+
+  .footer-l {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .footer-l span { color: var(--accent); }
+
+  .footer-r {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag      { animation: fadeUp 0.5s ease 0.1s both; }
+  .hero-title    { animation: fadeUp 0.7s ease 0.2s both; }
+  .hero-meta     { animation: fadeUp 0.7s ease 0.35s both; }
+  .hero-stats    { animation: fadeUp 0.7s ease 0.5s both; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 800px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero, .container { padding-left: 24px; padding-right: 24px; }
+    .exec-grid, .research-grid, .problem-grid,
+    .framework-grid, .funnel-grid, .results-grid,
+    .design-compare, .principle-grid, .impact-grid,
+    .scale-grid, .closing-pillars { grid-template-columns: 1fr; }
+    .hypothesis-grid { grid-template-columns: 1fr; }
+    .hypothesis-arrow { display: none; }
+    .hero-stats { flex-direction: column; width: 100%; }
+    .hero-stat { padding: 16px 20px; }
+    .image-pair { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Batik Benhur · Case Study</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#funnel">Funnel</a></li>
+    <li><a href="#results">Results</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-watermark">0→200</div>
+  <div class="hero-rule"></div>
+
+  <div class="hero-tag">Product & Growth Case Study · Batik Benhur</div>
+
+  <h1 class="hero-title">
+    From Zero<br>to <em>Traction</em>
+  </h1>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-key">Brand</span>
+      <span class="hero-meta-val">Batik Benhur Pekalongan</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-key">Channels</span>
+      <span class="hero-meta-val">Shopee · Instagram · Meta CPAS</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-key">Category</span>
+      <span class="hero-meta-val">Women's Fashion — Daster Lowo</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-key">Timeline</span>
+      <span class="hero-meta-val">8 weeks to 200+ sales</span>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">200+</div>
+      <div class="hero-stat-label">Sales in 8 Weeks</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">4–6%</div>
+      <div class="hero-stat-label">CTR (Stable)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">3–4%</div>
+      <div class="hero-stat-label">CVR (Stable)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">~12%</div>
+      <div class="hero-stat-label">ATC Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 EXECUTIVE SUMMARY -->
+<section class="bg-tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Executive <em>Summary</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="exec-grid">
+      <div class="exec-body reveal">
+        <p>
+          Batik Benhur entered the Shopee marketplace with <strong>zero daily sales, near-zero ad performance, and a product presentation system that was actively destroying conversion potential</strong>. The brand had the right product — but the wrong execution layer surrounding it.
+        </p>
+        <p>
+          Taking ownership as Product Lead, I approached this not as a marketing problem, but as a <em>funnel architecture and trust design problem</em>. The intervention was structured as a disciplined growth experiment: diagnose the funnel, isolate the root cause, form a measurable hypothesis, execute with urgency, and let data determine the next iteration.
+        </p>
+        <p>
+          Within 8 weeks: <strong>200+ orders achieved, CVR stabilized at 3–4%, ATC at ~12%, and CTR lifted to 4–6%+</strong>. More importantly, a replicable product-launch framework emerged that is now being applied across the full SKU catalog.
+        </p>
+        <p style="margin-top: 20px;">
+          <span class="tag tag-orange">Shopee Ads</span>
+          <span class="tag tag-orange">Meta CPAS</span>
+          <span class="tag tag-green">Growth Loop</span>
+          <span class="tag tag-green">Design Thinking</span>
+          <span class="tag tag-muted">Fashion · Marketplace</span>
+        </p>
+      </div>
+      <div class="meta-card reveal">
+        <div class="meta-card-header">Project Brief</div>
+        <div class="meta-row">
+          <span class="meta-key">Brand</span>
+          <span class="meta-val">Batik Benhur</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Role</span>
+          <span class="meta-val">Product Lead · Growth · Design</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Channels</span>
+          <span class="meta-val">Shopee · IG · Meta CPAS</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Starting Point</span>
+          <span class="meta-val">0 sales · CTR &lt;2% · CVR ~0%</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">End State</span>
+          <span class="meta-val">200+ sales · CVR 3–4%</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Timeline</span>
+          <span class="meta-val">8 weeks</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">Tools</span>
+          <span class="meta-val">Canva · AI Model · Shopee Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PROBLEM STATEMENT -->
+<section id="problem">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Problem <em>Statement</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="reveal" style="font-size:15px; color:var(--text-body); max-width:660px; margin-bottom:40px; line-height:1.85;">
+      The store had functional infrastructure but was failing at every stage of the conversion funnel. This was not a product quality issue — it was a <strong>product presentation and trust-signal failure</strong> that made it impossible for even interested buyers to convert.
+    </p>
+    <div class="problem-grid reveal">
+      <div class="problem-card">
+        <div class="problem-label">Click-Through Rate</div>
+        <div class="problem-metric">&lt;2%</div>
+        <div class="problem-desc">Below category average. Thumbnails failed to generate scroll-stopping attention in Shopee's competitive feed environment.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-label">Add-to-Cart Rate</div>
+        <div class="problem-metric">&lt;9%</div>
+        <div class="problem-desc">Users who reached the PDP did not proceed — indicating a trust collapse at the product detail level, before purchase intent could materialize.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-label">Daily Sales</div>
+        <div class="problem-metric">0</div>
+        <div class="problem-desc">No active transactions. The store existed but generated no revenue. The funnel was structurally broken from top to bottom.</div>
+      </div>
+      <div class="problem-card warning">
+        <div class="problem-label">Social Proof</div>
+        <div class="problem-metric">2–4</div>
+        <div class="problem-desc">Reviews came exclusively from close contacts. No authentic buyer signal. Insufficient to meet the trust threshold required for marketplace purchase decisions.</div>
+      </div>
+      <div class="problem-card warning">
+        <div class="problem-label">Visual Quality</div>
+        <div class="problem-metric">Low</div>
+        <div class="problem-desc">Mannequin photography with muted color palette. No feature callouts, no lifestyle context, no differentiation signal within the product images.</div>
+      </div>
+      <div class="problem-card info">
+        <div class="problem-label">Root Cause Diagnosis</div>
+        <div class="problem-metric">Trust</div>
+        <div class="problem-desc">The product had market fit — but the presentation system surrounding it was destroying conversion. More ad spend would amplify waste, not sales.</div>
+      </div>
+    </div>
+
+    <!-- IMAGE: Before state - PDP screenshot -->
+    <div class="image-block reveal">
+      <div class="image-block-intro">
+        <div class="image-block-icon">📸</div>
+        <div class="image-block-intro-text">
+          <strong>Evidence: Product Detail Page — Pre-Optimization State</strong>
+          This screenshot captures the Shopee PDP as it existed before intervention. Used here to document the baseline visual presentation that was generating near-zero ATC and zero daily sales.
+        </div>
+      </div>
+      <div class="image-block-img-wrap">
+        <img src="img-before-pdp.png" alt="Batik Benhur Shopee PDP before optimization — mannequin photography" />
+      </div>
+      <div class="image-block-caption">
+        <span class="caption-label">Insight</span>
+        <span class="caption-text">All product images use headless mannequins on a neutral background — no human reference, no lifestyle context, no feature highlighting. The visual provides zero emotional connection and minimal product clarity. This is a structurally trust-negative presentation for a fashion category where fit, drape, and wearability are the primary purchase considerations.</span>
+      </div>
+    </div>
+
+    <div class="insight-callout reveal">
+      <div class="insight-callout-label">Strategic Diagnosis</div>
+      <p class="insight-callout-text">"The product was not the problem. The visual and presentation system surrounding it was actively preventing conversion. Fixing the funnel was equivalent to unlocking suppressed demand."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 RESEARCH & INSIGHTS -->
+<section id="research" class="bg-tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Research & <em>Insights</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="research-grid reveal">
+      <div class="research-card">
+        <div class="research-card-title">🔍 Competitive Benchmarking</div>
+        <div class="research-card-body">Analyzed top-performing sellers in the Shopee women's fashion category. Identified systematic patterns: real model photography, high-brightness thumbnails, structured feature overlays, and clear "why buy" messaging within the first frame. These sellers were not winning on price — they were winning on presentation trust.</div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-title">📊 Funnel Diagnostics</div>
+        <div class="research-card-body">Mapped the full conversion funnel using Shopee analytics and ad platform data. CTR below 2% indicated a thumbnail failure at impression level. ATC below 9% revealed a trust collapse on the PDP — before any purchase consideration. The funnel was broken at two distinct stages simultaneously.</div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-title">👥 Buyer Psychology Analysis</div>
+        <div class="research-card-body">Through category behavior observation and seller community research, identified that fashion buyers on Shopee rely on contextual visualization (model wearing the product) as a primary risk-reduction mechanism. Mannequin photos fail this test — they provide shape without the critical fit and lifestyle reference that buyers need to commit.</div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-title">📱 Platform-Specific Behavior</div>
+        <div class="research-card-body">Shopee's feed operates in a high-density, high-competition context. Thumbnails compete directly side by side. In this environment, brightness, human presence, and clear feature hierarchy are not aesthetic choices — they are functional requirements for winning attention and generating clicks.</div>
+      </div>
+    </div>
+
+    <!-- IMAGE: Meta CPAS retargeting ad (shows before creative, contextualizes ad performance) -->
+    <div class="image-block reveal">
+      <div class="image-block-intro">
+        <div class="image-block-icon">📸</div>
+        <div class="image-block-intro-text">
+          <strong>Evidence: Meta CPAS Retargeting Ad — Initial Campaign Creative</strong>
+          This screenshot shows an early Meta CPAS retargeting ad running against Shopee catalog audience. Note the mannequin-based creative being served in a social feed context — the same trust gap present on Shopee is replicated across channels.
+        </div>
+      </div>
+      <div class="image-block-img-wrap">
+        <img src="img-before-ad.png" alt="Batik Benhur Meta CPAS ad with mannequin photography" />
+      </div>
+      <div class="image-block-caption">
+        <span class="caption-label">Insight</span>
+        <span class="caption-text">The retargeting ad uses mannequin images in a Facebook/Instagram social feed — a high-competition context where human relatability is essential for thumb-stop and conversion. The FOMO copy ("kamu lupa checkout?") is strategically correct, but undermined by low-trust creative. This gap between copy intent and visual execution explains why early CPAS ATC was low before the visual overhaul.</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;" class="reveal">
+      <div class="research-card" style="background:var(--danger-light); border-color:#f0c8c4;">
+        <div class="research-card-title" style="color:var(--danger);">✗ What Was Missing</div>
+        <div class="research-card-body" style="line-height:2.1;">
+          Mannequin = zero emotional or fit reference<br>
+          No feature callout or benefit overlay<br>
+          Muted palette = low scroll-stop power<br>
+          No "why this over competitors" signal<br>
+          No validated SKU focus — spread too thin
+        </div>
+      </div>
+      <div class="research-card" style="background:var(--success-light); border-color:#b8dfca;">
+        <div class="research-card-title" style="color:var(--success);">✓ What Top Competitors Did</div>
+        <div class="research-card-body" style="line-height:2.1;">
+          Real model with lifestyle context in frame 1<br>
+          High-brightness, mobile-optimized lighting<br>
+          Structured text overlay: fabric, fit, use-case<br>
+          Clear brand identity across all thumbnails<br>
+          Deep product-category knowledge in copy
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 HYPOTHESIS -->
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title"><em>Hypothesis</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="reveal" style="font-size:14px; color:var(--text-muted); max-width:600px; margin-bottom:36px; line-height:1.8;">
+      Before any execution, the intervention was formulated as a testable hypothesis — enabling objective measurement of whether the changes produced the expected outcome.
+    </p>
+    <div class="hypothesis-grid reveal">
+      <div class="hypothesis-col">
+        <div class="hypothesis-col-head if-head">IF we execute these interventions:</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet if-bullet"></span>Replace mannequin photography with AI-enhanced real model visuals to introduce human reference and emotional fit cues</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet if-bullet"></span>Redesign art direction with high-brightness, high-contrast color palette optimized for Shopee mobile feed</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet if-bullet"></span>Implement structured feature text overlays: fabric type, size range, and primary use-case in each thumbnail</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet if-bullet"></span>Clarify the value proposition ("why buy this") within frame 1 of every product listing</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet if-bullet"></span>Run weekly sprint iterations with performance data (CTR, ATC, CVR) governing each creative decision</div>
+      </div>
+      <div class="hypothesis-arrow">→</div>
+      <div class="hypothesis-col">
+        <div class="hypothesis-col-head then-head">THEN we expect these outcomes:</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet then-bullet"></span>CTR lifts to above-category benchmark as visual trust and thumbnail quality improve scroll-stop rate</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet then-bullet"></span>ATC rate rises as improved PDP presentation reduces perceived purchase risk and increases intent</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet then-bullet"></span>CVR follows as the full funnel operates in a coherent, trust-building sequence from impression to order</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet then-bullet"></span>Winning SKUs surface through comparative performance data, enabling focused resource and budget allocation</div>
+        <div class="hypothesis-item"><span class="hypothesis-bullet then-bullet"></span>A documented, replicable framework emerges that can be applied to new SKU launches with compressed timelines</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 STRATEGY & FRAMEWORK -->
+<section class="bg-tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Strategy & <em>Framework</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="reveal" style="font-size:14px; color:var(--text-muted); max-width:640px; margin-bottom:40px; line-height:1.8;">
+      Three interlocking methodologies governed execution: Design Thinking for problem framing, a Growth Experiment Loop for iterative validation, and Agile Sprints for operational velocity.
+    </p>
+    <div class="framework-grid reveal">
+      <div class="framework-card">
+        <div class="framework-head">Design Thinking</div>
+        <div class="framework-step"><span class="fw-num">E</span>Empathize — buyer psychology & category behavior</div>
+        <div class="framework-step"><span class="fw-num">D</span>Define — funnel gaps, root cause, trust signals</div>
+        <div class="framework-step"><span class="fw-num">I</span>Ideate — creative & structural interventions</div>
+        <div class="framework-step"><span class="fw-num">P</span>Prototype — visual assets, PDP structure, copy</div>
+        <div class="framework-step"><span class="fw-num">T</span>Test — deploy, measure against KPIs, iterate</div>
+      </div>
+      <div class="framework-card">
+        <div class="framework-head">Growth Experiment Loop</div>
+        <div class="framework-step"><span class="fw-num">H</span>Hypothesis — specific, measurable prediction</div>
+        <div class="framework-step"><span class="fw-num">B</span>Build — minimum viable creative execution</div>
+        <div class="framework-step"><span class="fw-num">M</span>Measure — CTR, ATC, CVR, ROAS tracking</div>
+        <div class="framework-step"><span class="fw-num">L</span>Learn — what moved the needle and why</div>
+        <div class="framework-step"><span class="fw-num">→</span>Repeat with refined hypothesis</div>
+      </div>
+      <div class="framework-card">
+        <div class="framework-head">Agile Weekly Sprints</div>
+        <div class="framework-step"><span class="fw-num">W1</span>Full visual production & publish</div>
+        <div class="framework-step"><span class="fw-num">W2</span>Initial data signal read — identify movers</div>
+        <div class="framework-step"><span class="fw-num">W3</span>Ads activation (Shopee + Meta CPAS)</div>
+        <div class="framework-step"><span class="fw-num">W4+</span>Iterative optimization by SKU performance</div>
+        <div class="framework-step"><span class="fw-num">W8</span>200+ sales + SKU validation complete</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 EXECUTION PROCESS -->
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Execution <em>Process</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Week 1 — Production Sprint</div>
+        <div class="tl-title">Full Visual System Overhaul</div>
+        <div class="tl-body">Replaced all mannequin images with AI-enhanced model visuals across every active SKU. Rebuilt art direction with high-saturation palette. Implemented structured text overlay system. Rewrote product titles and descriptions with keyword structure and clear feature hierarchy. All changes deployed simultaneously to establish a clean measurement baseline.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot" style="background:var(--accent2); box-shadow:0 0 0 2px var(--accent2);"></div>
+        <div class="tl-week">Week 2 — Baseline Measurement</div>
+        <div class="tl-title">First Signal Detection</div>
+        <div class="tl-body">Monitored Shopee analytics for organic CTR shifts, session depth, and early ATC behavior without paid amplification. Identified which SKUs attracted clicks organically — early indicator of relative product-market fit. Used this data to prioritize ad budget allocation for the following sprint rather than spreading spend uniformly.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Week 3 — Paid Activation</div>
+        <div class="tl-title">Shopee Ads + Meta CPAS Launch</div>
+        <div class="tl-body">Activated Shopee internal ads on validated SKUs. Launched Meta CPAS to retarget Shopee catalog audiences via Instagram and Facebook. CPAS immediately showed strong ATC signal at 18–20% peak — validating creative direction and confirming audience-product alignment. Began weekly bidding adjustments based on cost-per-ATC data.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot" style="background:var(--accent2); box-shadow:0 0 0 2px var(--accent2);"></div>
+        <div class="tl-week">Weeks 4–7 — Iterative Optimization</div>
+        <div class="tl-title">Sprint Review Cycles</div>
+        <div class="tl-body">Weekly sprint reviews against CTR, ATC, and CVR benchmarks. Continuously refined underperforming SKU creatives. Identified Daster Lowo as the primary winning product through comparative performance data. Reallocated budget toward highest-converting SKU-audience combinations. Used CPAS signals to inform Instagram organic content strategy in parallel.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot" style="background:var(--success); box-shadow:0 0 0 2px var(--success);"></div>
+        <div class="tl-week">Week 8 — Milestone + Framework Extraction</div>
+        <div class="tl-title">200+ Sales Achieved · Framework Codified</div>
+        <div class="tl-body">Crossed 200+ cumulative orders. CVR stabilized at 3–4%, ATC at ~12%, CTR holding at 4–6%+. Documented the complete visual system, testing cadence, and SKU validation methodology into a replicable launch framework for future SKU expansion.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 DESIGN EVOLUTION -->
+<section id="design" class="bg-tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Design Evolution & <em>Visual Strategy</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="reveal" style="font-size:15px; color:var(--text-body); max-width:660px; margin-bottom:40px; line-height:1.85;">
+      The visual overhaul was not a cosmetic decision — it was the <strong>primary conversion intervention</strong>. Every design choice was grounded in a specific behavioral hypothesis about how buyers in this category make purchase decisions.
+    </p>
+
+    <!-- Before / After comparison with actual screenshots -->
+    <div class="design-compare reveal">
+      <div class="design-col">
+        <div class="design-col-head before-head">✗ Before — Mannequin System</div>
+        <div class="design-col-img">
+          <img src="img-before-pdp.png" alt="Before: Shopee PDP with mannequin photos" />
+        </div>
+        <div class="design-col-body">
+          <div class="design-issue"><span class="design-issue-icon">✗</span>Headless mannequin provides no emotional or fit reference for the buyer</div>
+          <div class="design-issue"><span class="design-issue-icon">✗</span>Neutral background with muted, low-saturation product colors — fails to stop scroll</div>
+          <div class="design-issue"><span class="design-issue-icon">✗</span>No text overlay — product features entirely absent from thumbnail</div>
+          <div class="design-issue"><span class="design-issue-icon">✗</span>No value proposition or differentiation signal visible at a glance</div>
+          <div class="design-issue"><span class="design-issue-icon">✗</span>Collage format of multiple mannequin views reduces per-image impact</div>
+        </div>
+      </div>
+      <div class="design-col">
+        <div class="design-col-head after-head">✓ After — Model + Overlay System</div>
+        <div class="design-col-img">
+          <img src="img-after-store.png" alt="After: Shopee store with model photos and feature overlays" />
+        </div>
+        <div class="design-col-body">
+          <div class="design-issue" style="color:var(--success);"><span class="design-issue-icon">✓</span>Real model wearing product — activates relatability and fit visualization</div>
+          <div class="design-issue" style="color:var(--success);"><span class="design-issue-icon">✓</span>High-saturation palette with bright lifestyle backdrop — dominant in feed</div>
+          <div class="design-issue" style="color:var(--success);"><span class="design-issue-icon">✓</span>Structured feature overlay (Rayon Premium, Adem Ayem, All Size) — communicates value instantly</div>
+          <div class="design-issue" style="color:var(--success);"><span class="design-issue-icon">✓</span>Premium Quality badge + Promo label — social proof and urgency in one frame</div>
+          <div class="design-issue" style="color:var(--success);"><span class="design-issue-icon">✓</span>Consistent brand visual system across all SKUs — builds trust through coherence</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Art Direction Decisions -->
+    <h3 class="reveal" style="font-family:'Lora',serif; font-size:22px; font-weight:600; margin:48px 0 24px; color:var(--text);">Art Direction Decisions</h3>
+
+    <div class="principle-grid reveal">
+      <div class="principle-card">
+        <div class="principle-icon">👤</div>
+        <div class="principle-title">Mannequin → AI-Enhanced Real Model</div>
+        <div class="principle-body">The transition from mannequin to human model is a <strong>trust architecture decision</strong>, not a cosmetic upgrade. Fashion buyers on Shopee need to see how a garment drapes, fits, and feels in context. Human models activate pattern recognition — buyers can envision themselves wearing the product. Mannequins break this cognitive link entirely. AI model enhancement allowed scaling this transition without incremental photography cost per SKU.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🎨</div>
+        <div class="principle-title">Color & Brightness Optimization</div>
+        <div class="principle-body">Shopee's mobile feed is a high-density competitive grid. Thumbnail attention is won and lost in milliseconds. Muted, low-saturation images that look fine in isolation perform poorly in-feed because they are visually recessive against competitors using brighter palettes. Color correction and background optimization were designed specifically for <strong>feed-context dominance</strong>, not isolated product aesthetics.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">📝</div>
+        <div class="principle-title">Feature-Based Text Overlay System</div>
+        <div class="principle-body">Buyers scan thumbnails before clicking. If the product's key benefits (fabric quality, size inclusivity, comfort proposition) are not visible at thumbnail level, they are not surfaced until after click — after which many buyers have already moved on. The overlay system was designed to <strong>front-load the value proposition</strong> at the impression stage, reducing friction between impression and click.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🏆</div>
+        <div class="principle-title">Visual Hierarchy & Social Proof Signals</div>
+        <div class="principle-body">Premium Quality badge, Promo indicator, and structured layout create a hierarchy of information that communicates multiple trust signals in a single frame: product quality, promotional value, and brand investment. This is <strong>marketplace-first design thinking</strong> — designing for the scan behavior of a Shopee buyer, not for a lookbook aesthetic.</div>
+      </div>
+    </div>
+
+    <!-- Design principles section -->
+    <h3 class="reveal" style="font-family:'Lora',serif; font-size:22px; font-weight:600; margin:48px 0 24px; color:var(--text);">Design Principles Applied</h3>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:4px;" class="reveal">
+      <div style="background:var(--surface); border:1px solid var(--border); padding:20px 16px; text-align:center;">
+        <div style="font-size:22px; margin-bottom:10px;">🤝</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">Trust Building</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-top:6px; line-height:1.5;">Human models + feature clarity = reduced purchase risk</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); padding:20px 16px; text-align:center;">
+        <div style="font-size:22px; margin-bottom:10px;">👗</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">Relatability</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-top:6px; line-height:1.5;">Real people wearing real products in real contexts</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); padding:20px 16px; text-align:center;">
+        <div style="font-size:22px; margin-bottom:10px;">📐</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">Visual Hierarchy</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-top:6px; line-height:1.5;">Structured information priority in every frame</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); padding:20px 16px; text-align:center;">
+        <div style="font-size:22px; margin-bottom:10px;">🛍️</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">Marketplace-First</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-top:6px; line-height:1.5;">Designed for Shopee scan behavior, not lookbook aesthetics</div>
+      </div>
+    </div>
+
+    <!-- Design impact on metrics -->
+    <h3 class="reveal" style="font-family:'Lora',serif; font-size:20px; font-weight:600; margin:48px 0 20px; color:var(--text);">Design → Conversion Impact</h3>
+    <div class="design-impact-row reveal">
+      <div class="design-impact-cell">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-dim); margin-bottom:6px;">CTR Before</div>
+        <div style="font-family:'Lora',serif; font-size:28px; color:var(--danger);">&lt;2%</div>
+      </div>
+      <div class="design-impact-cell" style="background:var(--accent-light); border-color:rgba(201,95,42,0.3);">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent); margin-bottom:6px;">CTR After</div>
+        <div style="font-family:'Lora',serif; font-size:28px; color:var(--accent);">4–6%+</div>
+      </div>
+      <div class="design-impact-cell">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-dim); margin-bottom:6px;">ATC Before</div>
+        <div style="font-family:'Lora',serif; font-size:28px; color:var(--danger);">&lt;9%</div>
+      </div>
+      <div class="design-impact-cell" style="background:var(--accent-light); border-color:rgba(201,95,42,0.3);">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent); margin-bottom:6px;">ATC After</div>
+        <div style="font-family:'Lora',serif; font-size:28px; color:var(--accent);">~12%</div>
+      </div>
+      <div class="design-impact-cell">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-dim); margin-bottom:6px;">CVR Before</div>
+        <div style="font-family:'Lora',serif; font-size:28px; color:var(--danger);">~0%</div>
+      </div>
+      <div class="design-impact-cell" style="background:var(--accent-light); border-color:rgba(201,95,42,0.3);">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent); margin-bottom:6px;">CVR After</div>
+        <div style="font-family:'Lora',serif; font-size:28px; color:var(--accent);">3–4%</div>
+      </div>
+    </div>
+
+    <div class="insight-callout reveal">
+      <div class="insight-callout-label">Design → Business Principle</div>
+      <p class="insight-callout-text">"Every visual decision had a measurable business hypothesis attached to it. Design was not a deliverable — it was an experiment variable."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FUNNEL BEFORE vs AFTER -->
+<section id="funnel">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Funnel: <em>Before vs After</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="reveal" style="font-size:14px; color:var(--text-muted); max-width:600px; margin-bottom:40px; line-height:1.8;">
+      All metrics reflect iterative improvement over 8 weeks. The stable "after" state represents a sustained conversion floor — not a peak — achieved through consistent sprint-based optimization.
+    </p>
+    <div class="funnel-grid reveal">
+      <div>
+        <div class="funnel-state-label before">Before — Baseline State</div>
+        <div class="funnel-row">
+          <div class="funnel-row-label">CTR (Feed)</div>
+          <div class="funnel-bar-track"><div class="funnel-bar before" style="width:0%;" data-target="13%">&lt;2%</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Add-to-Cart Rate</div>
+          <div class="funnel-bar-track"><div class="funnel-bar before" style="width:0%;" data-target="18%">&lt;9%</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Conversion Rate</div>
+          <div class="funnel-bar-track"><div class="funnel-bar before" style="width:0%;" data-target="5%">~0%</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Meta CPAS ATC</div>
+          <div class="funnel-bar-track"><div class="funnel-bar before" style="width:0%;" data-target="3%">Low / Untracked</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Daily Sales</div>
+          <div class="funnel-bar-track"><div class="funnel-bar before" style="width:0%;" data-target="2%">0</div></div>
+        </div>
+      </div>
+      <div class="funnel-vs">vs</div>
+      <div>
+        <div class="funnel-state-label after">After — Stable State (Week 8+)</div>
+        <div class="funnel-row">
+          <div class="funnel-row-label">CTR (Feed)</div>
+          <div class="funnel-bar-track"><div class="funnel-bar after" style="width:0%;" data-target="60%">4–6%+ (stable)</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Add-to-Cart Rate</div>
+          <div class="funnel-bar-track"><div class="funnel-bar after" style="width:0%;" data-target="60%">~12% (stable)</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Conversion Rate</div>
+          <div class="funnel-bar-track"><div class="funnel-bar after" style="width:0%;" data-target="70%">3–4% (stable)</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Meta CPAS ATC</div>
+          <div class="funnel-bar-track"><div class="funnel-bar after" style="width:0%;" data-target="80%">18–20% (peak)</div></div>
+        </div>
+        <div class="funnel-row" style="margin-top:8px;">
+          <div class="funnel-row-label">Cumulative Sales</div>
+          <div class="funnel-bar-track"><div class="funnel-bar after" style="width:0%;" data-target="90%">200+ in 8 weeks</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-callout reveal" style="margin-top:48px;">
+      <div class="insight-callout-label">Funnel Interpretation</div>
+      <p class="insight-callout-text">"All three funnel stages improved simultaneously — CTR, ATC, and CVR. This pattern indicates the intervention addressed the systemic root cause, not an isolated symptom."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 RESULTS -->
+<section id="results" class="bg-tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Results: <em>Growth Story</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="results-grid">
+      <div class="result-card reveal">
+        <div class="result-label">Sales Volume</div>
+        <div class="result-badge">↑ ∞</div>
+        <div class="result-value">200+</div>
+        <div class="result-sub">From zero to meaningful traction in 8 weeks. Revenue baseline established from a complete standstill.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-label">CTR — Stable State</div>
+        <div class="result-badge">↑ 3× lift</div>
+        <div class="result-value">4–6%</div>
+        <div class="result-sub">From &lt;2% baseline. Sustained above-category benchmark driven by visual system overhaul.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-label">Conversion Rate</div>
+        <div class="result-badge">↑ Sustained</div>
+        <div class="result-value">3–4%</div>
+        <div class="result-sub">Stabilized at healthy e-commerce benchmark. Iterative improvement, not a one-time spike.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-label">Add-to-Cart Rate</div>
+        <div class="result-badge">↑ 33%+ lift</div>
+        <div class="result-value">~12%</div>
+        <div class="result-sub">From &lt;9% baseline. Reflects improved PDP trust and reduced purchase risk perception.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-label">Meta CPAS ATC Peak</div>
+        <div class="result-badge">✓ Validated</div>
+        <div class="result-value">18–20%</div>
+        <div class="result-sub">Cross-platform signal confirming creative resonance with intent-bearing audiences on Facebook and Instagram.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-label">SKU Validation</div>
+        <div class="result-badge">✓ Winner Found</div>
+        <div class="result-value">1 Hero</div>
+        <div class="result-sub">Daster Lowo identified as the winning SKU through comparative performance data. Budget and production refocused accordingly.</div>
+      </div>
+    </div>
+
+    <!-- IMAGE: After state - Shopee store with model photos -->
+    <div class="image-block reveal">
+      <div class="image-block-intro">
+        <div class="image-block-icon">📸</div>
+        <div class="image-block-intro-text">
+          <strong>Evidence: Shopee Store Page — Post-Optimization State</strong>
+          This screenshot captures the Batik Benhur Shopee storefront after the full visual overhaul. It serves as direct visual evidence of the design system implementation and the resulting store health metrics — 5.0 rating and 2.4K followers.
+        </div>
+      </div>
+      <div class="image-block-img-wrap">
+        <img src="img-after-store.png" alt="Batik Benhur Shopee store after optimization — model photos with feature overlays" />
+      </div>
+      <div class="image-block-caption">
+        <span class="caption-label">Insight</span>
+        <span class="caption-text">The after state demonstrates the full visual system in execution: real model photography across all SKUs, structured feature overlays (Rayon Premium, Adem Ayem, Jahitan Rapih, All Size), Premium Quality badge, and Promo XTRA label. The store shows 5.0 rating and 2.4K followers — a social proof signal that compounds conversion trust over time. The visual consistency across product cards creates a coherent brand identity that signals operational professionalism to buyers.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 BUSINESS IMPACT -->
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Business <em>Impact</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="impact-grid reveal">
+      <div class="impact-card">
+        <div class="impact-title"><span class="impact-dot"></span>Revenue Baseline Established</div>
+        <div class="impact-body">The brand moved from zero viable revenue to a sustainable, growing trajectory. Revenue is now driven by repeatable, optimized processes — making it defensible and scalable rather than dependent on one-off promotional activity.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-title"><span class="impact-dot"></span>Capital Allocation Efficiency</div>
+        <div class="impact-body">Ad spend is concentrated on validated SKUs with proven audience-product fit. This materially reduces wasted budget and increases marginal return per spend unit — a direct outcome of data-driven SKU prioritization rather than uniform budget distribution.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-title"><span class="impact-dot"></span>Production Decision Intelligence</div>
+        <div class="impact-body">With a clear winning SKU identified through performance data, production planning is now strategic rather than speculative. Inventory, variation selection, and restocking decisions are tied to actual demand signals rather than intuition or historical assumptions.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-title"><span class="impact-dot"></span>Replicable Visual Launch System</div>
+        <div class="impact-body">The redesigned photography framework, art direction guidelines, and overlay template system are reusable across the full product catalog — reducing time-to-launch for new SKUs and maintaining brand visual consistency at scale without incremental design cost.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 KEY LEARNINGS -->
+<section class="bg-tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">11</span>
+      <h2 class="section-title">Key <em>Learnings</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="learning-row reveal">
+      <div class="learning-num">01</div>
+      <div>
+        <div class="learning-title">Funnel Optimization Before Traffic Scaling</div>
+        <div class="learning-body">The reflex to increase ad spend when sales are low is frequently the wrong move. In this case, scaling traffic into a broken funnel would have amplified burn rate, not revenue. The correct sequence is: diagnose the funnel, fix the leak, then scale. This discipline is a core operating principle in growth product work.</div>
+      </div>
+    </div>
+    <div class="learning-row reveal">
+      <div class="learning-num">02</div>
+      <div>
+        <div class="learning-title">Visual Trust Is the Primary Conversion Lever in Fashion Marketplace</div>
+        <div class="learning-body">In a category where physical product touch is absent, buyers construct perceived quality entirely through visual presentation. The mannequin-to-model transition was not cosmetic — it was a structural trust upgrade. The ATC improvement confirmed this directly: PDP trust and purchase intent are tightly coupled.</div>
+      </div>
+    </div>
+    <div class="learning-row reveal">
+      <div class="learning-num">03</div>
+      <div>
+        <div class="learning-title">Iterative Testing Compresses Learning Cycles</div>
+        <div class="learning-body">Weekly sprint cadence created a structured feedback loop that accelerated the time between hypothesis and validated insight. Each iteration built on the previous, compounding learning velocity. The result was a stable high-performing funnel in 8 weeks rather than months of trial-and-error without a structured testing framework.</div>
+      </div>
+    </div>
+    <div class="learning-row reveal">
+      <div class="learning-num">04</div>
+      <div>
+        <div class="learning-title">Cross-Platform Signals Strengthen Decision Confidence</div>
+        <div class="learning-body">The 18–20% CPAS ATC peak on Meta provided external validation of the creative direction independently of Shopee analytics. Using multiple data sources to triangulate the same hypothesis reduces the risk of optimizing against platform-specific noise and builds more confident, defensible product decisions.</div>
+      </div>
+    </div>
+    <div class="learning-row reveal">
+      <div class="learning-num">05</div>
+      <div>
+        <div class="learning-title">SKU Breadth Without Validation Is a Resource Trap</div>
+        <div class="learning-body">Operating across many unvalidated SKUs distributes creative, ad budget, and operational attention too thinly to generate meaningful signal on any individual product. Identifying the winning product early through data — then concentrating resources — is the only efficient path to scaling a multi-SKU catalog.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 SCALABILITY & FUTURE PLAN -->
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">12</span>
+      <h2 class="section-title">Scalability & <em>Future Plan</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="scale-grid reveal">
+      <div>
+        <div class="scale-section-title">Scalable Framework for New SKUs</div>
+        <div class="scale-item">
+          <span class="scale-num">01</span>
+          Apply validated visual system (model photography, overlay template, art direction) to each new SKU from day one — eliminating the baseline trust deficit that cost weeks at launch.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">02</span>
+          Run micro-budget test campaigns (Shopee Ads + CPAS) in W1–W2 to generate comparative CTR and ATC signal before committing full budget allocation.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">03</span>
+          Establish SKU-level performance dashboard tracking CTR, ATC, CVR as standard — enabling faster winner/loser identification and resource rebalancing.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">04</span>
+          Implement tiered budget structure: hero SKU receives 60–70% of spend, test-stage SKUs share the remainder. Rebalance on a bi-weekly sprint cadence.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">05</span>
+          Framework applies equally to new marketplace channels (Tokopedia, TikTok Shop) — the core principle of funnel diagnosis before traffic scaling is platform-agnostic.
+        </div>
+      </div>
+      <div>
+        <div class="scale-section-title">If I Were to Repeat This Engagement</div>
+        <div class="scale-item">
+          <span class="scale-num">R1</span>
+          Deploy A/B thumbnail concept testing in Week 1 alongside the full visual overhaul — not sequentially. Parallel testing would have surfaced winning creative direction faster.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">R2</span>
+          Structure ad testing budget with explicit holdout logic from the start — to isolate creative lift from audience targeting effects and produce cleaner signal.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">R3</span>
+          Set a strict Week 3–4 go/no-go decision gate per SKU — preventing underperformers from consuming creative and budget resources beyond the validation window.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">R4</span>
+          Introduce a structured review seeding strategy earlier in the cycle to compress the social proof gap — the trust deficit window in weeks 1–3 was a meaningful CVR suppressor.
+        </div>
+        <div class="scale-item">
+          <span class="scale-num">R5</span>
+          Document the brand tone-of-voice and visual guidelines in a shareable brief format — enabling faster onboarding of any production or creative support without quality degradation.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 CLOSING -->
+<section class="closing">
+  <div class="container">
+    <div class="closing-inner">
+      <div class="closing-kicker reveal">Product Manager Portfolio · Closing Statement</div>
+      <h2 class="closing-title reveal">
+        I solve funnel problems.<br>
+        I <em>design systems</em> that scale.
+      </h2>
+      <p class="closing-body reveal">
+        This was not a visual redesign project. It was a <strong>funnel optimization strategy</strong> executed through a design lens. The visual changes were the implementation layer of a hypothesis — not the strategy itself. The strategy was: identify where the funnel breaks, form a specific testable intervention, execute, measure, and repeat.
+      </p>
+      <p class="closing-body reveal" style="margin-top:-12px;">
+        The resulting framework is <strong>platform-agnostic and SKU-agnostic</strong> — the same logic that moved Batik Benhur from zero to 200+ sales applies to any marketplace, any product category, any brand with a conversion problem. That's the output I care about: not a single campaign, but a repeatable system.
+      </p>
+
+      <div class="closing-pillars reveal">
+        <div class="closing-pillar">
+          <div class="closing-pillar-icon">🧠</div>
+          <div class="closing-pillar-label">Product<br>Thinking</div>
+        </div>
+        <div class="closing-pillar">
+          <div class="closing-pillar-icon">📈</div>
+          <div class="closing-pillar-label">Growth<br>Orientation</div>
+        </div>
+        <div class="closing-pillar">
+          <div class="closing-pillar-icon">🎨</div>
+          <div class="closing-pillar-label">Design<br>Execution</div>
+        </div>
+        <div class="closing-pillar">
+          <div class="closing-pillar-icon">📊</div>
+          <div class="closing-pillar-label">Data-Driven<br>Decisions</div>
+        </div>
+      </div>
+
+      <div class="closing-chips reveal">
+        <span class="tag tag-orange">Funnel Optimization</span>
+        <span class="tag tag-orange">Growth Experimentation</span>
+        <span class="tag tag-orange">Design Thinking</span>
+        <span class="tag tag-green">SKU Validation</span>
+        <span class="tag tag-green">Marketplace Strategy</span>
+        <span class="tag tag-muted">Shopee · Meta CPAS</span>
+        <span class="tag tag-muted">Agile Sprints</span>
+        <span class="tag tag-muted">Visual Strategy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-l">Portfolio · <span>Batik Benhur</span> Case Study</div>
+  <div class="footer-r">Product & Growth PM · 2024 · Shopee & Instagram</div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 60);
+        ro.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // Animated funnel bars
+  const funnelObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.funnel-bar').forEach((bar, i) => {
+          const target = bar.dataset.target || bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = target; }, 200 + i * 80);
+        });
+        funnelObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const funnelSection = document.querySelector('.funnel-grid');
+  if (funnelSection) funnelObs.observe(funnelSection);
+</script>
+</body>
+</html>
